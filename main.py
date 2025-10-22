@@ -10,6 +10,8 @@ def main():
     smiley = Happy()
 
     smiley.show()
+    
+    smiley.dim_display()
 
     time.sleep(1)
 

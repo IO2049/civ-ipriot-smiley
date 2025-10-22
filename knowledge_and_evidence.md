@@ -68,69 +68,74 @@ python3 main.py
 
 1. Examine the code for the `smiley.py` file and provide  an example of a variable of each of the following types and their corresponding values (`_` should be replaced with the appropriate values):
 
-   | Type                    | name       | value          |
-   | ----------              | ---------- | -------------- |
-   | built-in primitive type | _          |  _             |
-   | built-in composite type | _          |  _             |
-   | user-defined type       | _          |  _             |
+   | Type                    | name       | value             |
+   | ----------              | ---------- | ----------------- |
+   | built-in primitive type | Y          |  self.YELLOW      |
+   | built-in composite type | WHITE      | (255, 255, 255)   |
+   | user-defined type       | SMILEY     |def __init__(self):|
 
 2. Fill in (`_`) the following table based on the code in `smiley.py`:
 
    | Object                   | Type                    |
    | ------------             | ----------------------- |
-   | self.pixels              | _                       |
-   | A member of self.pixels  | _                       |
-   | self                     | _                       |
+   | self.pixels              | COMPOSITE               |
+   | A member of self.pixels  | BUILT IN                |
+   | self                     | USER DEFINED            |
 
 3. Examine the code for `smiley.py`, `sad.py`, and `happy.py`. Give an example of each of the following control structures using an example from **each** of these files. Include the first line and the line range:
 
    | Control Flow | File       | First line  | Line range  |
    | ------------ | ---------- | ----------- | ----------- |
-   |  sequence    |  _         | _           | _           |
-   |  selection   | _          | _           | _           |
+   |  sequence    | happy.py   | 21          | 21-22       |
+   |  selection   | sad.py     | 26          | 26-29       |
    |  iteration   | _          | _           | _           |
 
 4. Though everything in Python is an object, it is sometimes said to have four "primitive" types. Examining the three files `smiley.py`, `sad.py`, and `happy.py`, identify which of the following types are used in any of these files, and give an example of each (use an example from the code, if applicable, otherwise provide an example of your own):
 
    | Type                    | Used? | Example |
    | ----------------------- | ----- | --------|
-   | int                     | _     | _          |
-   | float                   | _     | _          |
+   | int                     | YES     | eyes[0]          |
+   | float                   | YES     | delay=0.25          |
    | str                     | _     | _          |
-   | bool                    | _     | _          |
+   | bool                    | YES     | dimmed=True          |
 
 5. Examining `smiley.py`, provide an example of a class variable and an instance variable (attribute). Explain **why** one is defined as a class variable and the other as an instance variable.
 
-> Your answer here
->
+>Attribute: self.YELLOW = Y
+>Class: YELLOW = (255, 255, 0)
+YELLOW is an attribute variable because all objects in the Smiley class share a single copy of the YELLOW variable. YELLOW can be accessed using the class name(SMILEY.YELLOW) or an instance (self.YELLOW). And a new object inherits the currenty value of the class variable.
+
+Y is an instance variable because its attributes are set for the specific object when it's defined with self.YELLOW. It can be accessed using the dot notation and it possesses its own set of instance attributes.
 
 6. Examine `happy.py`, and identify the constructor (initializer) for the `Happy` class:
    1. What is the purpose of a constructor (in general) and this one (in particular)?
 
-   > Your answer here
-   >
+   > The purpose of a constructor is to intialise a newly created object of a class and assign values to the initialised object.
+   > The constructor of the Happy class is to execute the intial action of calling the constructor of the superclass
 
    2. What statement(s) does it execute (consider the `super` call), and what is the result?
 
-   > Your answer here
+   > super().__init__() is a function call statement. It executes the constructor of the superclasses Smiley and Blinkable
    >
 
 ### 2.3. Code style
 
 1. What code style is used in the code? Is it likely to be the same as the code style used in the SenseHat? Give to reasons as to why/why not:
 
-> Your answer here
->
+> PEP8
+> Code styles aspects are consistently used between all files.
 
 2. List three aspects of this convention you see applied in the code.
 
-> Your answer here
+> Classes use CapWords. 
+Variables and Functions use snake_case. 
+Constants like tuples use UPPER_CASE_WITH_UNDERSCORES
 >
 
 3. Give two examples of organizational documentation in the code.
 
-> Your answer here
->
+> time.sleep(1)  # Give the process some time to start
+> """tkinter GUI for the mock SenseHAT. Tkinter is not thread-safe, so we need to run it in a separate process."""
 
 ### 2.4. Identifying and understanding classes
 
@@ -142,12 +147,16 @@ python3 main.py
 
 | Class Name | Super or Sub? | Direct parent(s) |
 | ---------- | ------------- | ---------------- |
-| NotReal    | Sub           | NotRealParent    |
-|   ...      |   ...         |      ...         |
+| SenseHat   | Super         |                  |
+| Blinkable  | Super         |                  |
+| Happy      | Sub           | Smiley, Blinkable|
+| Sad        | Sub           | Smiley           |
+| Smiley     | Sub           | SenseHat         |
+
 
 2. Explain the concept of abstraction, giving an example from the project (note "implementing an ABC" is **not** in itself an example of abstraction). (Max 150 words)
 
-> Your answer here
+> 
 >
 
 3. What is the name of the process of deriving from base classes? What is its purpose in this project? (Max 150 words)
